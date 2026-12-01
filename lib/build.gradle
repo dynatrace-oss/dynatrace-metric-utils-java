@@ -16,7 +16,7 @@ plugins {
     id 'java-library'
     id 'maven-publish'
     id 'signing'
-    id 'com.diffplug.spotless' version '8.10.4'
+    id 'com.diffplug.spotless' version '8.12.0'
 }
 
 group = 'com.dynatrace.metric.util'
@@ -28,10 +28,10 @@ repositories {
 
 dependencies {
     // JUnit 6 needs Java 17, so stay on JUnit 5 while the tests run on Java 8.
-    testImplementation(platform('org.junit:junit-bom:5.14.4'))
+    testImplementation(platform('org.junit:junit-bom:5.14.5'))
     testImplementation('org.junit.jupiter:junit-jupiter')
     testRuntimeOnly('org.junit.platform:junit-platform-launcher')
-    testImplementation('org.awaitility:awaitility:4.3.0')
+    testImplementation('org.awaitility:awaitility:4.4.0')
 }
 
 // Gradle runs on a recent JDK. Pass -PtestJavaVersion=<n> to run the tests on that Java version
