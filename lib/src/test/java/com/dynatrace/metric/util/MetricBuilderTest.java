@@ -326,15 +326,13 @@ class MetricBuilderTest {
   @Test
   void testSetDefaultDimensionsTwice() {
     MetricLinePreConfiguration.Builder preConfigurationBuilder =
-        assertDoesNotThrow(
-            () ->
-                MetricLinePreConfiguration.builder()
-                    .defaultDimensions(Collections.singletonMap("defdim1", "val1")));
+        assertDoesNotThrow(() ->
+            MetricLinePreConfiguration.builder()
+                .defaultDimensions(Collections.singletonMap("defdim1", "val1")));
 
-    assertDoesNotThrow(
-        () ->
-            preConfigurationBuilder.defaultDimensions(
-                Collections.singletonMap("newdefdim1", "newVal1")));
+    assertDoesNotThrow(() ->
+        preConfigurationBuilder.defaultDimensions(
+            Collections.singletonMap("newdefdim1", "newVal1")));
 
     MetricLinePreConfiguration preConfig =
         assertDoesNotThrow(() -> preConfigurationBuilder.build());

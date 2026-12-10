@@ -105,11 +105,10 @@ class MetricLineBuilderImpl
   @Override
   public MetricLineBuilder.TypeStep dimension(String key, String value) throws MetricException {
     if (StringValueValidator.isNullOrEmpty(key)) {
-      logger.warning(
-          () ->
-              String.format(
-                  ValidationMessages.DIMENSION_DROPPED_KEY_EMPTY_WITH_METRIC_KEY_MESSAGE,
-                  this.metricKey));
+      logger.warning(() ->
+          String.format(
+              ValidationMessages.DIMENSION_DROPPED_KEY_EMPTY_WITH_METRIC_KEY_MESSAGE,
+              this.metricKey));
       return this;
     }
 
@@ -131,13 +130,12 @@ class MetricLineBuilderImpl
     // keys already in dynatraceMetadataDimensions are skipped, and no de-duplication needs to be
     // done on serialization.
     if (this.preConfig.getDynatraceMetadataDimensions().containsKey(normalizedKey)) {
-      logger.info(
-          () ->
-              String.format(
-                  ValidationMessages.DIMENSION_DROPPED_KEY_OVERWRITTEN_WITH_METRIC_KEY_MESSAGE,
-                  this.metricKey,
-                  value,
-                  key));
+      logger.info(() ->
+          String.format(
+              ValidationMessages.DIMENSION_DROPPED_KEY_OVERWRITTEN_WITH_METRIC_KEY_MESSAGE,
+              this.metricKey,
+              value,
+              key));
       return this;
     }
 
@@ -250,13 +248,12 @@ class MetricLineBuilderImpl
     int year = timestamp.atZone(ZoneOffset.UTC).getYear();
     if (year < 2000 || year > 3000) {
       if (timestampWarningCounter.getAndIncrement() == 0) {
-        logger.warning(
-            () ->
-                String.format(
-                    ValidationMessages.TIMESTAMP_OUT_OF_RANGE_MESSAGE,
-                    this.metricKey,
-                    timestamp,
-                    TIMESTAMP_WARNING_THROTTLE_FACTOR));
+        logger.warning(() ->
+            String.format(
+                ValidationMessages.TIMESTAMP_OUT_OF_RANGE_MESSAGE,
+                this.metricKey,
+                timestamp,
+                TIMESTAMP_WARNING_THROTTLE_FACTOR));
       }
       timestampWarningCounter.compareAndSet(TIMESTAMP_WARNING_THROTTLE_FACTOR, 0);
 
@@ -294,9 +291,9 @@ class MetricLineBuilderImpl
     // dimensions-map (defaultDimensions < dimensions < dynatraceMetadataDimensions).
     serializeDimensionMapAndAppend(
         lineBuilder, this.preConfig.getDefaultDimensions(), this.dimensions::containsKey);
-    serializeDimensionMapAndAppend(lineBuilder, this.dimensions, (key) -> false);
+    serializeDimensionMapAndAppend(lineBuilder, this.dimensions, key -> false);
     serializeDimensionMapAndAppend(
-        lineBuilder, this.preConfig.getDynatraceMetadataDimensions(), (key) -> false);
+        lineBuilder, this.preConfig.getDynatraceMetadataDimensions(), key -> false);
 
     // serialize type and payload
     lineBuilder // prefix.metric.key,dim1=val1,...
@@ -330,11 +327,10 @@ class MetricLineBuilderImpl
       String normalizedKey, String normalizedValue, boolean shouldIncrement)
       throws MetricException {
     if (StringValueValidator.isNullOrEmpty(normalizedKey)) {
-      logger.warning(
-          () ->
-              String.format(
-                  ValidationMessages.DIMENSION_DROPPED_KEY_EMPTY_WITH_METRIC_KEY_MESSAGE,
-                  this.metricKey));
+      logger.warning(() ->
+          String.format(
+              ValidationMessages.DIMENSION_DROPPED_KEY_EMPTY_WITH_METRIC_KEY_MESSAGE,
+              this.metricKey));
       return;
     }
 
@@ -382,12 +378,11 @@ class MetricLineBuilderImpl
       }
 
       if (StringValueValidator.isNullOrEmpty(entry.getValue())) {
-        logger.warning(
-            () ->
-                String.format(
-                    ValidationMessages.DIMENSION_NOT_SERIALIZED_OF_EMPTY_VALUE,
-                    this.metricKey,
-                    entry.getKey()));
+        logger.warning(() ->
+            String.format(
+                ValidationMessages.DIMENSION_NOT_SERIALIZED_OF_EMPTY_VALUE,
+                this.metricKey,
+                entry.getKey()));
         continue;
       }
 
@@ -439,12 +434,11 @@ class MetricLineBuilderImpl
       if (this.description != null) {
         if (StringValueValidator.isNullOrEmpty(this.description)
             || StringValueValidator.isEmptyQuoted(this.description)) {
-          logger.warning(
-              () ->
-                  String.format(
-                      MetadataLineConstants.ValidationMessages.DESCRIPTION_DROPPED_MESSAGE,
-                      metricKey,
-                      this.description));
+          logger.warning(() ->
+              String.format(
+                  MetadataLineConstants.ValidationMessages.DESCRIPTION_DROPPED_MESSAGE,
+                  metricKey,
+                  this.description));
         } else {
           NormalizationResult normalizationResult =
               Normalizer.normalizeMetadataString(
@@ -456,12 +450,11 @@ class MetricLineBuilderImpl
           String normalizedDescription = normalizationResult.getResult();
           if (StringValueValidator.isNullOrEmpty(normalizedDescription)
               || StringValueValidator.isEmptyQuoted(normalizedDescription)) {
-            logger.warning(
-                () ->
-                    String.format(
-                        MetadataLineConstants.ValidationMessages.DESCRIPTION_DROPPED_MESSAGE,
-                        metricKey,
-                        this.description));
+            logger.warning(() ->
+                String.format(
+                    MetadataLineConstants.ValidationMessages.DESCRIPTION_DROPPED_MESSAGE,
+                    metricKey,
+                    this.description));
           } else {
             payload
                 .append(MetadataLineConstants.Dimensions.DESCRIPTION_KEY)
@@ -473,12 +466,11 @@ class MetricLineBuilderImpl
 
       if (this.unit != null) {
         if (!UnitValidator.isValidUnit(this.unit)) {
-          logger.warning(
-              () ->
-                  String.format(
-                      MetadataLineConstants.ValidationMessages.UNIT_DROPPED_MESSAGE,
-                      metricKey,
-                      this.unit));
+          logger.warning(() ->
+              String.format(
+                  MetadataLineConstants.ValidationMessages.UNIT_DROPPED_MESSAGE,
+                  metricKey,
+                  this.unit));
         } else {
           if (payload.length() > 0) {
             payload.appendCodePoint(CodePoints.COMMA);
@@ -494,12 +486,11 @@ class MetricLineBuilderImpl
       if (this.displayName != null) {
         if (StringValueValidator.isNullOrEmpty(this.displayName)
             || StringValueValidator.isEmptyQuoted(this.displayName)) {
-          logger.warning(
-              () ->
-                  String.format(
-                      MetadataLineConstants.ValidationMessages.DISPLAY_NAME_DROPPED_MESSAGE,
-                      metricKey,
-                      this.displayName));
+          logger.warning(() ->
+              String.format(
+                  MetadataLineConstants.ValidationMessages.DISPLAY_NAME_DROPPED_MESSAGE,
+                  metricKey,
+                  this.displayName));
         } else {
           NormalizationResult normalizationResult =
               Normalizer.normalizeMetadataString(
@@ -511,12 +502,11 @@ class MetricLineBuilderImpl
           String normalizedDisplayName = normalizationResult.getResult();
           if (StringValueValidator.isNullOrEmpty(normalizedDisplayName)
               || StringValueValidator.isEmptyQuoted(normalizedDisplayName)) {
-            logger.warning(
-                () ->
-                    String.format(
-                        MetadataLineConstants.ValidationMessages.DISPLAY_NAME_DROPPED_MESSAGE,
-                        metricKey,
-                        this.displayName));
+            logger.warning(() ->
+                String.format(
+                    MetadataLineConstants.ValidationMessages.DISPLAY_NAME_DROPPED_MESSAGE,
+                    metricKey,
+                    this.displayName));
           } else {
             if (payload.length() > 0) {
               payload.appendCodePoint(CodePoints.COMMA);
@@ -532,12 +522,11 @@ class MetricLineBuilderImpl
 
       // without any content, serialization does not make any sense
       if (payload.length() == 0) {
-        logger.warning(
-            () ->
-                String.format(
-                    MetadataLineConstants.ValidationMessages
-                        .METADATA_SERIALIZATION_NOT_POSSIBLE_MESSAGE,
-                    metricKey));
+        logger.warning(() ->
+            String.format(
+                MetadataLineConstants.ValidationMessages
+                    .METADATA_SERIALIZATION_NOT_POSSIBLE_MESSAGE,
+                metricKey));
         return null;
       }
 

@@ -52,9 +52,8 @@ class GoldenFileTest {
   void matchesGoldenFile() throws IOException {
     StringBuilder actual = new StringBuilder();
     cases()
-        .forEach(
-            (name, c) ->
-                actual.append("=== ").append(name).append('\n').append(run(c)).append('\n'));
+        .forEach((name, c) ->
+            actual.append("=== ").append(name).append('\n').append(run(c)).append('\n'));
 
     if (Boolean.getBoolean("updateGolden")) {
       write(GOLDEN_FILE, actual.toString());

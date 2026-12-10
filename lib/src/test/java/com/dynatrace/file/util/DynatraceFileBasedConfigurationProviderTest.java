@@ -83,10 +83,9 @@ class DynatraceFileBasedConfigurationProviderTest {
 
     await()
         .atMost(500, TimeUnit.MILLISECONDS)
-        .until(
-            () ->
-                "https://your-dynatrace-ingest-url/api/v2/metrics/ingest"
-                    .equals(instance.getMetricIngestEndpoint()));
+        .until(() ->
+            "https://your-dynatrace-ingest-url/api/v2/metrics/ingest"
+                .equals(instance.getMetricIngestEndpoint()));
 
     assertEquals(
         "https://your-dynatrace-ingest-url/api/v2/metrics/ingest",
