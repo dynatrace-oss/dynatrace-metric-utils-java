@@ -126,7 +126,7 @@ signing {
 
 spotless {
     java {
-        // pinned: spotless picks a different default per JDK (2.x on JDK 21+), causing CI/local drift
-        googleJavaFormat('1.28.0')
+        // pinned: spotless picks a different default per JDK; 2.x requires running Gradle on JDK 21+
+        googleJavaFormat('2.0.0')
     }
 }

@@ -51,19 +51,17 @@ class UnitValidatorTest {
   private static Stream<Arguments> provideValidUnits() {
     Stream<Arguments> lowercaseLetters =
         IntStream.rangeClosed(CodePoints.A_LOWERCASE, CodePoints.Z_LOWERCASE)
-            .mapToObj(
-                cp ->
-                    Arguments.of(
-                        String.format("valid lowercase %s", TestUtils.codePointToString(cp)),
-                        TestUtils.codePointToString(cp)));
+            .mapToObj(cp ->
+                Arguments.of(
+                    String.format("valid lowercase %s", TestUtils.codePointToString(cp)),
+                    TestUtils.codePointToString(cp)));
 
     Stream<Arguments> uppercaseLetters =
         IntStream.rangeClosed(CodePoints.A_UPPERCASE, CodePoints.Z_UPPERCASE)
-            .mapToObj(
-                cp ->
-                    Arguments.of(
-                        String.format("valid uppercase %s", TestUtils.codePointToString(cp)),
-                        TestUtils.codePointToString(cp)));
+            .mapToObj(cp ->
+                Arguments.of(
+                    String.format("valid uppercase %s", TestUtils.codePointToString(cp)),
+                    TestUtils.codePointToString(cp)));
 
     Stream<Arguments> digits =
         IntStream.rangeClosed(0, 9)

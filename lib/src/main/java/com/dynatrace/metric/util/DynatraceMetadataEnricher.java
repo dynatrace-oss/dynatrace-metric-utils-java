@@ -60,10 +60,8 @@ final class DynatraceMetadataEnricher {
 
       // skip if either key or value are empty
       if (key.isEmpty() || value.isEmpty()) {
-        logger.warning(
-            () ->
-                String.format(
-                    "dropped property '%s=%s' due to empty key and/or value", key, value));
+        logger.warning(() ->
+            String.format("dropped property '%s=%s' due to empty key and/or value", key, value));
         continue;
       }
       targetMap.put(key, value);
@@ -135,20 +133,17 @@ final class DynatraceMetadataEnricher {
     } catch (FileNotFoundException e) {
       logger.info("Indirection file not found. This is normal if OneAgent is not installed.");
     } catch (Exception e) {
-      logger.info(
-          () ->
-              String.format(
-                  "Error while trying to read contents of OneAgent indirection file: %s", e));
+      logger.info(() ->
+          String.format("Error while trying to read contents of OneAgent indirection file: %s", e));
     }
 
     if (metadataFileName == null || metadataFileName.isEmpty()) {
       if (DynatraceMetadataEnricher.fileExistsAndIsReadable(alternativeMetadataFilename)) {
         // alternative file exists, use it for metadata enrichment
-        logger.info(
-            () ->
-                String.format(
-                    "Alternative metadata file exists, attempting to read from %s.",
-                    alternativeMetadataFilename));
+        logger.info(() ->
+            String.format(
+                "Alternative metadata file exists, attempting to read from %s.",
+                alternativeMetadataFilename));
         metadataFileName = alternativeMetadataFilename;
       } else {
         // no alternative file exists, return empty properties.
@@ -161,10 +156,8 @@ final class DynatraceMetadataEnricher {
     } catch (FileNotFoundException e) {
       logger.warning("Failed to read properties file: File not found");
     } catch (Exception e) {
-      logger.info(
-          () ->
-              String.format(
-                  "Error while trying to read contents of Dynatrace metadata file: %s", e));
+      logger.info(() ->
+          String.format("Error while trying to read contents of Dynatrace metadata file: %s", e));
     }
 
     return props;

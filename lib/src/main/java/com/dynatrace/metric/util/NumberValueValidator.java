@@ -33,9 +33,8 @@ final class NumberValueValidator {
    */
   static BooleanResultMessage isSummaryValid(double min, double max, double sum, long count) {
     if (count < 0) {
-      return BooleanResultMessage.newInvalid(
-          () ->
-              String.format(ValidationMessages.GAUGE_COUNT_NEGATIVE_MESSAGE, min, max, sum, count));
+      return BooleanResultMessage.newInvalid(() ->
+          String.format(ValidationMessages.GAUGE_COUNT_NEGATIVE_MESSAGE, min, max, sum, count));
     }
     if (count == 0 && (min != 0 || max != 0 || sum != 0)) {
       return BooleanResultMessage.newInvalid(
@@ -55,26 +54,23 @@ final class NumberValueValidator {
     }
 
     if (max < min) {
-      return BooleanResultMessage.newInvalid(
-          () ->
-              String.format(
-                  ValidationMessages.GAUGE_MIN_GREATER_MAX_MESSAGE, min, max, sum, count));
+      return BooleanResultMessage.newInvalid(() ->
+          String.format(ValidationMessages.GAUGE_MIN_GREATER_MAX_MESSAGE, min, max, sum, count));
     }
 
     double avg = sum / count;
     if (!(lessOrEqualWithAbsoluteTolerance(min, avg)
         && lessOrEqualWithAbsoluteTolerance(avg, max))) {
       // in this case the min <= avg <= max does not hold
-      return BooleanResultMessage.newInvalid(
-          () ->
-              String.format(
-                  ValidationMessages.GAUGE_INCONSISTENT_FIELDS_MESSAGE,
-                  min,
-                  max,
-                  sum,
-                  count,
-                  avg,
-                  COMPARISON_ABSOLUTE_TOLERANCE));
+      return BooleanResultMessage.newInvalid(() ->
+          String.format(
+              ValidationMessages.GAUGE_INCONSISTENT_FIELDS_MESSAGE,
+              min,
+              max,
+              sum,
+              count,
+              avg,
+              COMPARISON_ABSOLUTE_TOLERANCE));
     }
 
     return BooleanResultMessage.newValid();

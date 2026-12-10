@@ -179,7 +179,7 @@ public class MetricLinePreConfiguration {
                 entry.getKey(),
                 entry.getValue(),
                 normalizedDynatraceMetadataDimensions,
-                (key) -> false);
+                key -> false);
           }
         }
       }
@@ -250,10 +250,9 @@ public class MetricLinePreConfiguration {
       // if the provided condition is met, the key-value would be overwritten during serialization,
       // therefore, it can be already ignored at this time.
       if (shouldBeIgnored.test(normalizedKey)) {
-        logger.info(
-            () ->
-                String.format(
-                    ValidationMessages.DIMENSION_DROPPED_KEY_OVERWRITTEN_MESSAGE, value, key));
+        logger.info(() ->
+            String.format(
+                ValidationMessages.DIMENSION_DROPPED_KEY_OVERWRITTEN_MESSAGE, value, key));
         return;
       }
 
