@@ -126,7 +126,7 @@ signing {
 
 spotless {
     java {
-        // the formatter version is managed by spotless
-        googleJavaFormat()
+        // pinned: spotless picks a different default per JDK (2.x on JDK 21+), causing CI/local drift
+        googleJavaFormat('1.28.0')
     }
 }
